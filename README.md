@@ -1,5 +1,7 @@
 # Monte Carlo stock price forecasts: NVIDIA vs Coca-Cola
 
+**Live simulator:** https://osker35.github.io/monte-carlo-stock-forecast/ (opens on S&P 500 data; drop in any Yahoo Finance CSV to simulate another stock)
+
 A small quantitative study with an interactive simulator. It fits a geometric Brownian motion model to daily log returns, simulates thousands of future price paths, and then backtests whether the forecast bands are honest.
 
 **Main findings (January 2020 to November 2026, rolling out-of-sample backtest)**

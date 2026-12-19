@@ -403,7 +403,7 @@ cv.addEventListener('pointerleave', () => tip.style.display = 'none');
 // Figure 2: NVIDIA vs Coca-Cola on one % scale
 const H2 = 63, CMP = {};
 for (const key of ['nvda', 'ko']) {
-  if (!SETS[key]) { $('k-' + key).textContent = 'Data not downloaded yet.'; continue; }
+  if (!SETS[key]) { $('k-' + key).textContent = 'Price data is not included in the online version. Run the project locally to draw this chart; the results below were computed from it.'; continue; }
   const p = SETS[key].rows.map(r => r.p);
   const res = simulate(p.slice(-253), { steps: H2, paths: 5000, seed: 42 });
   CMP[key] = res;
@@ -487,7 +487,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
 setDefaults();
 run(false);
 drawCmp();
-if (!NVDA || !KO) $('msg').textContent = 'NVIDIA or Coca-Cola prices are missing. Run "python scripts/fetch_data.py" to download them into data/, then serve this folder with "python -m http.server" and reload.';
+if (!NVDA || !KO) $('msg').textContent = 'This online version includes S&P 500 data only. To simulate any stock, download its price history as a CSV (Yahoo Finance, Historical Data) and drop it on this section or pick "My own CSV file". The NVIDIA and Coca-Cola charts appear when you run the project locally after python scripts/fetch_data.py.';
 })();
 </script>
 </body>

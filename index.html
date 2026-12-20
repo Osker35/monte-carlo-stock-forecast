@@ -72,6 +72,10 @@ ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:8px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 48px}
 small{color:var(--grey);font-size:13.5px}
 a{color:var(--blue)}
+.disc{border:1.5px solid var(--real);padding:12px 16px;margin-top:16px;font-size:14.5px;line-height:1.5;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 28px}
+.disc p{margin:0}
+.note{font-size:14.5px;color:var(--grey);margin-top:12px}
+.note b{color:var(--real)}
 </style>
 </head>
 <body>
@@ -81,6 +85,7 @@ a{color:var(--blue)}
   <div class="col">
     <p class="abs"><b>Summary.</b> I model daily log returns as independent and normally distributed, estimate drift and volatility from the trailing 252 trading days, and simulate 2,000 future price paths. In a rolling backtest the 90% band held the real price <b>88–90% of the time for Coca-Cola</b> but only <b>84–88% for NVIDIA</b>, whose misses fall mostly on the downside. The average of the paths did <b>not</b> forecast better than simply assuming no change: its error was 1–5% larger for both stocks. The method is useful for sizing uncertainty, not for predicting direction.</p>
   </div>
+  <p class="note"><b>Educational simulation only, not investment advice.</b> Yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir. <a href="#disclaimer">Full disclaimer / Yasal uyarı</a></p>
   <nav class="scroll" aria-label="Sections"><a href="#sim">Live simulator</a><a href="#compare">NVIDIA vs Coca-Cola</a><a href="#data">Data</a><a href="#method">Method</a><a href="#results">Backtest</a><a href="#limits">Limitations</a><a href="#repro">Reproduce</a></nav>
 </div></header>
 
@@ -90,6 +95,7 @@ a{color:var(--blue)}
   <div id="figs"></div>
   <div id="box"><canvas id="cv" aria-label="Price chart with simulated future paths"></canvas><div id="tip"></div></div>
   <p class="cap"><b>How to read it.</b> Black is history. The thick blue line is the average of all simulated paths, the shaded band holds the middle 90% of paths at each date, the faint lines are individual paths, and the grey jagged line is one path picked at random, which is what a real chart looks like. Tick "Test on the past" to hide the latest stretch, forecast it from earlier data, and draw the real prices in orange.</p>
+  <div class="disc" id="disclaimer" lang="en"><p><b>Educational simulation only. Not investment advice.</b> Nothing here is a recommendation or an offer to buy or sell any security. Simulated paths and forecasts are hypothetical outputs of a statistical model, and past performance does not guarantee future results. The software and data are provided "as is", without warranty of any kind, and may contain errors. You use them at your own risk, and the author accepts no liability for any loss arising from their use. Consult a licensed financial adviser before making investment decisions.</p><p lang="tr"><b>Yalnızca eğitim amaçlı bir simülasyondur. Yatırım tavsiyesi değildir.</b> Burada yer alan bilgi, yorum ve tahminler yatırım danışmanlığı kapsamında değildir; herhangi bir menkul kıymeti alma veya satma önerisi ya da teklifi değildir. Simüle edilen fiyat yolları istatistiksel bir modelin varsayımsal çıktılarıdır ve geçmiş performans gelecekteki sonuçların garantisi değildir. Yazılım ve veriler hiçbir garanti verilmeksizin "olduğu gibi" sunulur ve hata içerebilir. Kullanım riski tamamen kullanıcıya aittir; yazar, kullanımdan doğabilecek hiçbir zarardan sorumlu tutulamaz. Yatırım kararı vermeden önce yetkili bir yatırım danışmanına başvurunuz.</p></div>
   <div id="msg"></div>
   <div id="bt-out"></div>
   <div id="ctl">
@@ -193,7 +199,7 @@ a{color:var(--blue)}
     <li><b>Two stocks, one period.</b> The sample covers 2020 to 2026, which includes the COVID crash and the AI rally. Results may not hold for other stocks or calmer decades.</li>
     <li><b>Single stock, no portfolio.</b> Correlation between assets is not modelled, so this cannot estimate portfolio risk.</li>
     <li><b>Data source.</b> Daily adjusted closes come from a free public source and were spot-checked against known closing prices, not against an exchange feed. Results in Table 2 were computed on the January 2, 2020 to November 4, 2026 window.</li>
-    <li><b>Not advice.</b> This is a study of a forecasting method, not a recommendation to buy or sell anything.</li>
+    <li><b>Not advice.</b> This is a study of a forecasting method, not a recommendation to buy or sell anything. See the disclaimer under Figure 1.</li>
   </ul>
   </div>
 </div></section>

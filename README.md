@@ -1,5 +1,11 @@
 # Monte Carlo stock price forecasts: NVIDIA vs Coca-Cola
 
+> **Educational simulation only. Not investment advice.** Past performance does not guarantee future results. Provided as is, without warranty; use at your own risk.
+>
+> **Yalnızca eğitim amaçlıdır, yatırım tavsiyesi değildir.** Geçmiş performans gelecekteki sonuçların garantisi değildir. Garanti verilmeksizin olduğu gibi sunulur; kullanım riski kullanıcıya aittir.
+>
+> Full text / Tam metin: [DISCLAIMER.md](DISCLAIMER.md)
+
 **Live simulator:** https://osker35.github.io/monte-carlo-stock-forecast/ (opens on S&P 500 data; drop in any Yahoo Finance CSV to simulate another stock)
 
 A small quantitative study with an interactive simulator. It fits a geometric Brownian motion model to daily log returns, simulates thousands of future price paths, and then backtests whether the forecast bands are honest.
@@ -65,8 +71,8 @@ Results were produced from adjusted closes for January 2, 2020 to November 4, 20
 - NVIDIA and Coca-Cola prices are not stored in this repository, because the provider's terms do not clearly allow redistribution. `scripts/fetch_data.py` downloads them.
 - S&P 500 monthly data comes from the [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) project (Robert Shiller's data), published under the ODC Public Domain Dedication and License.
 
-This is a study of a forecasting method, not investment advice.
+This is a study of a forecasting method, not investment advice. See [DISCLAIMER.md](DISCLAIMER.md) (English and Türkçe).
 
 ## License
 
-Code: MIT.
+Code: MIT. The MIT license already states that the software is provided "as is", without warranty and without liability for the authors; [DISCLAIMER.md](DISCLAIMER.md) adds the investment-advice disclaimer.
